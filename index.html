@@ -133,7 +133,7 @@ function ls(w){for(var i=w.r.length-1;i>=0;i--)if(w.r[i][0])return w.r[i][0];ret
 function lastd(w){return w.r.length?w.r[w.r.length-1][1]:''}
 function ini(t){return t.replace(/^[\[\s(]+/,'').charAt(0)}
 function tile(w,z){var p=pal(w.t);return '<span class="tl" style="width:'+z+'px;height:'+z+'px;background:'+p[0]+';font-size:'+Math.round(z*.42)+'px">'+esc(ini(w.t))+'</span>'}
-function gauge(v){if(!v)return '';var C=Math.PI*16,d='M5 23A16 16 0 0 1 37 23';return '<svg class="gg" width="42" height="28" viewBox="0 0 42 28" aria-label="별점 '+v.toFixed(1)+'"><path d="'+d+'" fill="none" stroke-width="4" stroke-linecap="round" style="stroke:var(--bd)"/><path d="'+d+'" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+(v/5*C).toFixed(1)+' '+C.toFixed(1)+'" style="stroke:var(--sub)"/><text x="21" y="25" text-anchor="middle" font-size="11" style="fill:var(--ink)">'+v.toFixed(1)+'</text></svg>'}
+function gauge(v){if(!v)return '';var C=Math.PI*16,d='M5 23A16 16 0 0 1 37 23';return '<svg class="gg" width="42" height="28" viewBox="0 0 42 28" aria-label="별점 '+v.toFixed(1)+'"><path d="'+d+'" fill="none" stroke-width="4" stroke-linecap="round" style="stroke:var(--bd)"/><path d="'+d+'" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+(v/5*C).toFixed(1)+' '+C.toFixed(1)+'" style="stroke:var(--y)"/><text x="21" y="25" text-anchor="middle" font-size="11" style="fill:var(--ink)">'+v.toFixed(1)+'</text></svg>'}
 function stars(n){return n?'<em>★</em> '+n.toFixed(1):''}
 function rk(r){return r[1]+'|'+r[0]+'|'+(r[2]||'').slice(0,30)}
 function rn(w,k){var n=0;for(var i=0;i<=k;i++)if(i==0||!w.r[i][3])n++;return n}
