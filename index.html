@@ -370,7 +370,6 @@ if(top.length&&top[0][1].n>=5)kv.push(['많이 읽은 작가','<b>'+esc(top[0][0
 if(re&&re/tn>=.2)kv.push(['다시 읽기','<b>재독 '+re+'작품</b>']);
 if(ser/tn>=.35)kv.push(['연재작 비중','<b>'+Math.round(ser/tn*100)+'%</b>']);
 }
-h+='<div class="cd"><div class="cap">나의 취향 요약</div>'+(kv.length?'<div class="kv">'+kv.map(function(x){return '<div><span>'+x[0]+'</span><div class="v">'+x[1]+'</div></div>'}).join('')+'</div>':'<div class="tx">기록이 조금 더 쌓이면 취향을 분석해드릴게요.</div>')+'</div>';
 /* 요소별 온도 */
 var ts=[];if(PF.gen.length)ts.push(PF.gen.join('·')+' 후함');if(PF.pick.length)ts.push(PF.pick.join('·')+' 까다로움');
 if(PF.asp.length>=3)h+='<div class="cd"><div class="cap tcap"><span>요소별 온도</span>'+(ts.length?'<em>'+ts.join(' · ')+'</em>':'')+'</div>'+PF.asp.map(function(a){var pw=Math.round(a.sh*100);return '<div class="dr"><u class="nm">'+a.k+'</u><span class="tb"><i style="width:'+pw+'%;background:#5F9272"></i><i style="width:'+(100-pw)+'%;background:#C8705A"></i></span><b>'+a.p+' · '+a.n+'</b></div>'}).join('')+'</div>';
