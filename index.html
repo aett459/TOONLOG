@@ -309,7 +309,7 @@ if(b=t.closest('[data-fp]')){fpl=fpl==b.dataset.fp?'':b.dataset.fp;[].forEach.ca
 if(b=t.closest('[data-ct]')){fct=fct?0:1;b.classList.toggle('on');return}
 if(b=t.closest('[data-dr]')){cm();var dks=b.dataset.dr.split(',').map(Number);dlg(dks.length>1?'이 회독의 기록 '+dks.length+'개를 모두 삭제할까요?':'이 기록을 삭제할까요?').then(function(ok){if(!ok)return;snap=JSON.stringify({a:ADD,o:OV,r:RR});var w=L[cur],recs=dks.map(function(x){return w.r[x]}),keep=w.r.filter(function(x,ix){return dks.indexOf(ix)<0});if(w.add){w.r=keep;ADD[ADD.indexOf(w)].r=keep}else{var ar=RR[w.k]||[],dl2=(w.dl||[]).slice();recs.forEach(function(rec){var key=rec.ok||rk(rec),j=-1;for(var q=0;q<ar.length;q++)if(rk(ar[q])==key){j=q;break}if(j>=0)ar.splice(j,1);else dl2.push(key)});if(!ar.length)delete RR[w.k];if(dl2.length!=(w.dl||[]).length)setf(w,'dl',dl2)}if(w.mk){var m2={},ch=0;for(var kk in w.mk){if(keep.some(function(x){return x[1]==kk}))m2[kk]=w.mk[kk];else ch=1}if(ch)setf(w,'mk',m2)}tm(w);save();kp=1;draw();detail(cur);toast('삭제했어요',1)});return}
 if(b=t.closest('[data-del]')){var di=+b.dataset.del;dlg('이 작품을 삭제할까요?').then(function(ok){if(ok){snap=JSON.stringify({a:ADD,o:OV,r:RR});ADD.splice(di,1);save();close();draw();toast('삭제했어요',1)}});return}
-if(b=t.closest('[data-day]')){S.day=b.dataset.day;draw();return}
+if(b=t.closest('[data-day]')){S.day=S.day==b.dataset.day?'':b.dataset.day;draw();return}
 if(b=t.closest('.it')){detail(+b.dataset.i);return}
 if(t.closest('#fab')){aform();return}
 if(b=t.closest('[data-a]')){var a=b.dataset.a,ms=months(),ix=ms.indexOf(S.ym);
