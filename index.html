@@ -224,13 +224,13 @@ function sec(key,label,list,card){var op=S.open[key];return (card?'':'<button cl
 function avg(l){var s=l.map(ls).filter(Boolean);return s.length?(s.reduce(function(a,b){return a+b},0)/s.length).toFixed(1):'-'}
 function colTab(){var h='<div class="ti tm"><div><h1>모아보기</h1><div class="sub">작품 '+L.length+'개</div></div><div class="sb2'+(S.q?' has':'')+'"><input class="in" type="search" id="q" value="'+esc(S.q)+'" aria-label="작품명, 작가 검색" autocomplete="off" autocorrect="off" enterkeyhint="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><button class="sx" data-a="qclr" aria-label="검색어 지우기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div></div>';
 return h+'<div id="lst">'+colList()+'</div>'}
-var SKL={rd:'완독 날짜',mt:'수정 날짜',sc:'별점'},FO={fa:['연재 상태',['전체','연재','시즌 완결','완결','하차','미지정']],fr:['읽은 상태',['전체','읽을 예정','완독','하차']],fh:['보유',['전체','소장','미소장']]};
+var SKL={rd:'완독 날짜',mt:'수정 날짜',sc:'별점'},FO={fa:['연재 상태',['전체','연재','시즌 완결','완결','하차','미지정']],fr:['읽은 상태',['전체','읽을 예정','시즌 완독','완독','하차']],fh:['보유',['전체','소장','미소장']]};
 var WO=[['rd',1],['rd',0],['mt',1],['mt',0],['sc',1],['sc',0]];
 function whs(){var w=$('wh');if(!w)return;var p=w.scrollTop/44;[].forEach.call(w.children,function(c,i){var d=Math.abs(i-p);c.style.opacity=Math.max(.3,1-d*.3);c.style.color=d<.5?'var(--ink)':'';c.style.fontWeight=d<.5?'700':'400';c.style.transform='scale('+(1-.06*Math.min(d,2))+')'})}
 function mtv(w){return w.mt||(lastd(w)?Date.parse(lastd(w)):0)||0}
 function cmpf(){var k=S.sk,d=S.sd?-1:1;return function(a,b){var x,y;if(k=='sc'){x=ls(a);y=ls(b)}else if(k=='mt'){x=mtv(a);y=mtv(b)}else{x=lastd(a);y=lastd(b)}if(!x!=!y)return x?-1:1;if(x!=y)return(x<y?-1:1)*d;return a.t.localeCompare(b.t,'ko')}}
 function sbt(w){if(S.sk!='mt')return '';var m=mtv(w);if(!m)return '';var d=new Date(m);return '수정 '+String(d.getFullYear()).slice(2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+('0'+d.getDate()).slice(-2)}
-function flt(l,nh){return l.filter(function(w){if(S.fr!='전체'){var lr=w.r[w.r.length-1],o=lr?lr[5]:'',ok=S.fr=='읽을 예정'?w.re:S.fr=='하차'?o=='하차':(o=='완독'||o=='시즌 완독');if(!ok)return 0}if(!nh&&S.fh!='전체'&&own(w)!=S.fh)return 0;return 1})}
+function flt(l,nh){return l.filter(function(w){if(S.fr!='전체'){var lr=w.r[w.r.length-1],o=lr?lr[5]:'',ok=S.fr=='읽을 예정'?w.re:S.fr=='하차'?o=='하차':S.fr=='시즌 완독'?o=='시즌 완독':o=='완독';if(!ok)return 0}if(!nh&&S.fh!='전체'&&own(w)!=S.fh)return 0;return 1})}
 function secs(l,pf){var cp=cmpf(),h='';G.forEach(function(g){if(S.fa!='전체'&&g!=S.fa)return;var m=l.filter(function(w){return grp(w)==g}).sort(cp);if(g=='미지정'&&!m.length)return;h+=sec(pf+g,g,m)});return h}
 function chipsRow(nh){var c=function(k,l){return '<button class="fl'+(S[k]!='전체'?' on':'')+'" data-fk="'+k+'">'+l+': '+S[k]+'</button>'};
 return '<div class="fr"><div class="cs">'+c('fr','읽은 상태')+(nh?'':c('fh','보유'))+'<button class="fl" data-fk="so">'+SKL[S.sk]+' '+(S.sd?'▼':'▲')+'</button></div></div>'}
