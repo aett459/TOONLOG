@@ -196,7 +196,7 @@ html,body,button,input,select,textarea{touch-action:manipulation}button{-webkit-
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--gt:#8fc3a2;--rt:#f0a090;--tn:#3e3e44;--mf:#6e6e74}}
 :root[data-theme="dark"]{--gt:#8fc3a2;--rt:#f0a090;--tn:#3e3e44;--mf:#6e6e74}
 .xn{display:flex;gap:6px;margin:4px 0 14px}.xn button{flex:1;height:38px;border:0;border-radius:19px;background:var(--chip);font-size:13px;color:var(--st)}.xn .on{background:var(--tn);color:var(--ink);font-weight:700}
-.xt{font-size:15px;font-weight:700;letter-spacing:-.2px}.xs{font-size:12px;color:var(--sub);line-height:1.6;margin-top:4px;word-break:keep-all}.xs b{color:var(--ink);font-weight:500}.xnt{margin-top:14px;padding-top:12px;border-top:1px solid var(--ln)}
+.xt{font-size:15px;font-weight:700;letter-spacing:-.2px}.xt small{font-size:12px;font-weight:400;color:var(--sub);margin-left:6px;letter-spacing:0}.xs{font-size:12px;color:var(--sub);line-height:1.6;margin-top:4px;word-break:keep-all}.xs b{color:var(--ink);font-weight:500}.xnt{margin-top:14px;padding-top:12px;border-top:1px solid var(--ln)}
 .xhl{font-size:17px;font-weight:700;line-height:1.55;letter-spacing:-.4px;margin-top:8px;word-break:keep-all}
 .xhs{margin-top:18px;padding-top:16px;border-top:1px solid var(--ln)}.xhx{display:flex;gap:16px;align-items:flex-end}.xhk{flex:none;width:108px}.xhb{font-size:24px;font-weight:700;margin-top:2px}
 .xhw{position:relative;flex:1;min-width:0}.xhh{display:flex;gap:5px;align-items:flex-end}.xhh div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;font-size:10px;color:var(--sub)}.xhh em{font-style:normal;font-size:11px;color:var(--ink)}.xhh span{display:block;width:100%;border-radius:5px 5px 2px 2px;background:var(--bar)}.xhh .md{background:var(--y)}
@@ -412,29 +412,28 @@ if(fa.length)h+='<div class="xfa">'+fa.map(function(x){return '<div><b>'+esc(x[0
 h+='</div>'}
 /* 요소별 온도: 가운데 기준 좌우로 뻗는 막대 */
 if(ok.length>=3){var T3=[['후한 편','xga','var(--gf)',function(s){return s>=.6}],['반반','xgb','var(--mf)',function(s){return s>=.4&&s<.6}],['박한 편','xgc','var(--rf)',function(s){return s<.4}]];
-h+='<div class="cd"><div class="xt">요소별 온도</div><div class="xs">메모에서 칭찬한 비율이에요.<br>가운데 선은 칭찬과 아쉬움이 같은 지점이고,<br>오른쪽으로 길수록 칭찬이 많아요.<br>눌러서 근거 작품을 볼 수 있어요.</div>';
+h+='<div class="cd"><div class="xt">요소별 온도</div>';
 T3.forEach(function(t){var l=ok.filter(function(x){return t[3](x[0].sh)}).sort(function(a,b){return b[0].sh-a[0].sh});if(!l.length)return;
 h+='<div class="xth '+t[1]+'">'+t[0]+'</div>'+l.map(function(x){var a=x[0],pw=Math.round(a.sh*100),f=pw>=50?'left:50%;width:'+Math.max(1,pw-50)+'%;border-radius:0 4px 4px 0':'left:'+pw+'%;width:'+(50-pw)+'%;border-radius:4px 0 0 4px';
 return '<div class="xdh" data-ev="'+x[1]+'"><div class="xdn"><span>'+esc(a.k)+'</span><span><b>'+pw+'%</b>'+a.p+'·'+a.n+'</span></div><div class="xdk"><i style="'+f+';background:'+t[2]+'"></i><s></s></div></div>'}).join('')});
 var ex=PF.asp.filter(function(a){return a.p+a.n<15}).map(function(a){return sn(a.k)});
-if(ex.length)h+='<div class="xs xnt">언급이 15번 미만인 '+esc(ex.join('·'))+(hasB(ex[ex.length-1])?'은':'는')+'<br>믿기 어려워서 뺐어요.</div>';
 h+='</div>'}
 /* 자주 쓴 단어: 크기 = 쓴 횟수 */
 var DKw=kws(function(w){return w.dr}),WS=[['전체',K.l],['하차 작품',DKw.l]];if(PF.hw.length)WS.push(['높게 준 작품',PF.hw]);if(PF.lw.length)WS.push(['낮게 준 작품',PF.lw]);
 var wi2=0;WS.forEach(function(x,k){if(S.wk&&x[0].indexOf(S.wk)==0)wi2=k});
 var cw=WS[wi2][1],nm=WS[wi2][0],cmx=1,cmn=1e9,hwn={},lwn={};cw.forEach(function(x){if(x[1]>cmx)cmx=x[1];if(x[1]<cmn)cmn=x[1]});PF.hw.forEach(function(x){hwn[x[0]]=1});PF.lw.forEach(function(x){lwn[x[0]]=1});
 h+='<div class="cd"><div class="xt">자주 쓴 단어</div><div class="seg wsg">'+WS.map(function(x,k){return '<button type="button" data-wk="'+x[0].slice(0,2)+'" class="'+(k==wi2?'on':'')+'" style="flex:auto;padding:0 10px">'+x[0].replace('하차 작품','하차')+'</button>'}).join('')+'</div>'+
-(cw.length?'<div class="xcl">'+cw.map(function(x){var s=cmx>cmn?12+8*(x[1]-cmn)/(cmx-cmn):14,c=nm=='높게 준 작품'?'g':nm=='낮게 준 작품'?'r':nm=='전체'?(hwn[x[0]]?'g':lwn[x[0]]?'r':'xc'):'xc';return '<span class="tag '+c+'" style="font-size:'+s.toFixed(1)+'px">'+esc(x[0])+'</span>'}).join('')+'</div>'+(nm=='전체'?'<div class="xs">글자 크기는 쓴 횟수예요.<br>초록·빨강은 높게·낮게 준 작품에<br>유독 많이 나온 단어예요.</div>':'<div class="xs">글자 크기는 쓴 횟수예요.</div>'):'<div class="xs" style="margin-top:10px">아직 없어요.</div>')+'</div>';
+(cw.length?'<div class="xcl">'+cw.map(function(x){var s=cmx>cmn?12+8*(x[1]-cmn)/(cmx-cmn):14,c=nm=='높게 준 작품'?'g':nm=='낮게 준 작품'?'r':nm=='전체'?(hwn[x[0]]?'g':lwn[x[0]]?'r':'xc'):'xc';return '<span class="tag '+c+'" style="font-size:'+s.toFixed(1)+'px">'+esc(x[0])+'</span>'}).join('')+'</div>':'<div class="xs" style="margin-top:10px">아직 없어요.</div>')+'</div>';
 return h}
 function authTab(avg){
 var AS=aStat('전체'),AR=aStat(S.ar||'전체'),RO=['전체','글','그림','원작'],rn_=S.ar||'전체',h='';
 var q=AS.al.filter(function(x){return x[1].r>=3}),lab='3작품 이상';if(q.length<3){q=AS.al.filter(function(x){return x[1].r>=2});lab='2작품 이상'}
 if(q.length>=3&&avg){var rows=q.map(function(x){return{a:x[0],n:x[1].n,v:x[1].s/x[1].r}}).sort(function(a,b){return b.v-a.v||b.n-a.n||(a.a<b.a?-1:1)}).slice(0,12),vs=rows.map(function(x){return x.v}).concat([avg]),lo=Math.floor((Math.min.apply(null,vs)-.001)*2)/2,hi=Math.ceil((Math.max.apply(null,vs)+.001)*2)/2;if(hi-lo<1)hi=lo+1;var ap=((avg-lo)/(hi-lo)*100).toFixed(1);
-h+='<div class="cd"><div class="xt">작가별 평균 별점</div><div class="xs">별점을 '+lab+' 매긴 작가예요.<br>점이 클수록 많이 읽은 작가예요.<br>점선은 내 평균 '+avg.toFixed(2)+'이에요.</div><div style="margin-top:12px">'+rows.map(function(x){var d=x.n>=3?Math.min(22,10+(x.n-3)*6):8,c=x.v>=avg+.2?'var(--gf)':x.v<=avg-.2?'var(--rf)':'var(--mf)';
-return '<div class="xlp"><span>'+esc(x.a)+'</span><div class="xlt"><s style="left:'+ap+'%"></s><i style="left:'+((x.v-lo)/(hi-lo)*100).toFixed(1)+'%;width:'+d+'px;height:'+d+'px;margin:-'+d/2+'px 0 0 -'+d/2+'px;background:'+c+'"></i></div><b>'+x.v.toFixed(2)+'</b></div>'}).join('')+'</div>';
+h+='<div class="cd"><div class="xt">작가별 평균 별점</div><div style="margin-top:12px">'+rows.map(function(x){var d=x.n>=3?Math.min(22,10+(x.n-3)*6):8,c=x.v>=avg+.2?'var(--gf)':x.v<=avg-.2?'var(--rf)':'var(--mf)';
+return '<div class="xlp"><span>'+esc(x.a)+'</span><div class="xlt"><i style="left:'+((x.v-lo)/(hi-lo)*100).toFixed(1)+'%;width:'+d+'px;height:'+d+'px;margin:-'+d/2+'px 0 0 -'+d/2+'px;background:'+c+'"></i></div><b>'+x.v.toFixed(2)+'</b></div>'}).join('')+'</div>';
 var b=rows[0],z=rows[rows.length-1],hiOk=b.v>=avg+.2,loOk=z.v<=avg-.2,ln=[];
-if(hiOk)ln.push('<b>'+esc(b.a)+'</b>'+(hasB(b.a)?'은':'는')+' 평균 별점이 가장 높'+(loOk?'고,':'아요.'));
-if(loOk)ln.push('<b>'+esc(z.a)+'</b>'+(hasB(z.a)?'은':'는')+' '+z.n+'작품을 읽고<br>평균 '+z.v.toFixed(1)+'점으로 가장 낮게 줬어요.');
+if(hiOk)ln.push('<b>'+esc(b.a)+'</b>: 평균 별점이 가장 높은 작가');
+if(loOk)ln.push('<b>'+esc(z.a)+'</b>: 평균 별점이 가장 낮은 작가');
 if(ln.length)h+='<div class="xs xnt" style="font-size:13px;color:var(--ink);line-height:1.7">'+ln.join('<br>')+'</div>';h+='</div>'}
 var seg='<div class="seg wsg">'+RO.map(function(r){return '<button type="button" data-ar="'+r+'" class="'+(rn_==r?'on':'')+'">'+(r=='전체'?r:r=='원작'?'원작가':r+'작가')+'</button>'}).join('')+'</div>';
 var dif=function(v){if(!avg)return '<em></em>';var d=v-avg,s=Math.abs(d)<.15?['z','비슷']:d>0?['up','+'+d.toFixed(1)]:['dn','−'+Math.abs(d).toFixed(1)];return '<em class="'+s[0]+'">'+s[1]+'</em>'};
@@ -442,10 +441,10 @@ h+='<div class="cd"><div class="xt">많이 읽은 작가</div>'+seg+(AR.top.leng
 return h}
 function recTab(wk,WN,cnt,ms,H,ssc,avg){
 var evn=EV.length,mx=Math.max.apply(null,ms.map(function(m){return cnt[m]||0}).concat([1])),wm=Math.max.apply(null,wk.concat([1])),wi=wk.indexOf(Math.max.apply(null,wk)),h='';
-h+='<div class="cd"><div class="xt">읽은 시기</div><div class="xs">최근 8개월 기준이에요.<br>기록이 없는 달은 0으로 보여요.<br>전체 기록은 '+evn+'건이에요.</div><div class="bars" style="height:120px">'+ms.map(function(m,i){return '<div class="'+(i==ms.length-1?'cur':'')+'">'+(cnt[m]||0)+'<span style="height:'+Math.round((cnt[m]||0)/mx*84)+'px"></span>'+(+m.slice(5))+'월</div>'}).join('')+'</div>'+
+h+='<div class="cd"><div class="xt">읽은 시기</div><div class="bars" style="height:120px">'+ms.map(function(m,i){return '<div class="'+(i==ms.length-1?'cur':'')+'">'+(cnt[m]||0)+'<span style="height:'+Math.round((cnt[m]||0)/mx*84)+'px"></span>'+(+m.slice(5))+'월</div>'}).join('')+'</div>'+
 '<div class="xt" style="font-size:13px;margin-top:22px">요일별</div><div class="bars" style="height:100px">'+wk.map(function(c,i){return '<div class="'+(i==wi?'cur':'')+'">'+c+'<span style="height:'+Math.round(c/wm*54)+'px"></span>'+WN[i]+'</div>'}).join('')+'</div></div>';
 if(H.n){var p3=0,mb=H.lo,k;for(k=H.lo;k<=H.hi;k+=.5){if(k>=3)p3+=H.b[k]||0;if((H.b[k]||0)>(H.b[mb]||0))mb=k}
-h+='<div class="cd"><div class="xt">별점 분포</div><div class="xs">'+mb+'점대에 '+pct(H.b[mb]/H.n)+'%가 몰려 있고,<br>3점 이상은 '+pct(p3/H.n)+'%예요.<br>점선은 평균 '+avg.toFixed(2)+'이에요.</div><div style="margin-top:14px">'+hist(H,90,1,avg)+'</div></div>'}
+h+='<div class="cd"><div class="xt">별점 분포<small>평균 '+avg.toFixed(2)+'</small></div><div class="xs">'+mb+'점대에 '+pct(H.b[mb]/H.n)+'%가 몰려 있고, 3점 이상은 '+pct(p3/H.n)+'%예요.</div><div style="margin-top:14px">'+hist(H,90,1,0)+'</div></div>'}
 var sp=function(a){var t=0;a.forEach(function(x){t+=x[1]});return t?'<div class="xsp">'+a.filter(function(x){return x[1]}).map(function(x){return '<i style="flex:'+x[1]+';background:'+x[2]+'"></i>'}).join('')+'</div><div class="xlg">'+a.filter(function(x){return x[1]}).map(function(x){return '<span><i style="background:'+x[2]+'"></i>'+x[0]+' '+x[1]+'</span>'}).join('')+'</div>':''};
 var oc={};L.forEach(function(w){oc[own(w)]=(oc[own(w)]||0)+1});
 h+='<div class="cd"><div class="xt">작품 상태</div>'+sp([['완결',ssc['완결']||0,'var(--ink)'],['연재',ssc['연재']||0,'var(--y)'],['시즌 완결',ssc['시즌 완결']||0,'var(--mf)'],['하차',ssc['하차']||0,'var(--rf)'],['미지정',ssc['미지정']||0,'var(--grab)']])+'<div class="xt" style="font-size:13px;margin-top:22px">소장</div>'+sp([['소장',oc['소장']||0,'var(--rd)'],['미소장',oc['미소장']||0,'var(--grab)']])+'</div>';
