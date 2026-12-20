@@ -422,7 +422,7 @@ return '<div class="xdh" data-ev="'+x[1]+'"><div class="xdn"><span>'+esc(a.k)+'<
 var ex=PF.asp.filter(function(a){return a.p+a.n<15}).map(function(a){return sn(a.k)});
 h+='</div>'}
 /* 자주 쓴 단어: 크기 = 쓴 횟수 */
-var DKw=kws(function(w){return w.dr}),WS=[['전체',K.l],['하차 작품',DKw.l]];if(PF.hw.length)WS.push(['높게 준 작품',PF.hw]);if(PF.lw.length)WS.push(['낮게 준 작품',PF.lw]);
+var DKw=kws(function(w){return w.dr}),WS=[['전체',K.l]];if(PF.hw.length)WS.push(['높게 준 작품',PF.hw]);if(PF.lw.length)WS.push(['낮게 준 작품',PF.lw]);WS.push(['하차 작품',DKw.l]);
 var wi2=0;WS.forEach(function(x,k){if(S.wk&&x[0].indexOf(S.wk)==0)wi2=k});
 var cw=WS[wi2][1],nm=WS[wi2][0],cmx=1,cmn=1e9,hwn={},lwn={};cw.forEach(function(x){if(x[1]>cmx)cmx=x[1];if(x[1]<cmn)cmn=x[1]});PF.hw.forEach(function(x){hwn[x[0]]=1});PF.lw.forEach(function(x){lwn[x[0]]=1});
 h+='<div class="cd"><div class="xt">자주 쓴 단어</div><div class="seg wsg">'+WS.map(function(x,k){return '<button type="button" data-wk="'+x[0].slice(0,2)+'" class="'+(k==wi2?'on':'')+'" style="flex:auto;padding:0 10px">'+x[0].replace('하차 작품','하차')+'</button>'}).join('')+'</div>'+
