@@ -66,7 +66,7 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;strok
 .bx{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:56px;padding:0 20px;border-radius:20px;background:var(--sf);border:1px solid var(--ln);font-size:15px;font-weight:500;margin-bottom:8px}.bx small{font-size:12px;font-weight:400;color:var(--sub)}
 .bars{display:flex;align-items:flex-end;gap:6px;height:130px;margin-top:12px}
 .bars div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:10px;color:var(--sub);gap:4px}
-.bars span{width:100%;background:var(--chip);border-radius:6px 6px 2px 2px}.bars .cur span{background:var(--y)}
+.bars span{width:100%;background:var(--chip);border-radius:6px 6px 2px 2px}.bars .cur span{background:var(--y)}.tbb{cursor:pointer}.bars .sel{color:var(--ink);font-weight:700}.bars .sel span{box-shadow:inset 0 0 0 2px var(--ink)}.tbs{margin-top:14px;padding-top:12px;border-top:1px solid var(--ln)}.tbh{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--sub)}.tbh b{font-size:13px;color:var(--ink)}
 .dr{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--sub);margin-top:8px}
 .dr u{text-decoration:none;min-width:78px}.dr i{display:block;height:8px;border-radius:4px;background:var(--ink)}.dr b{margin-left:auto;font-weight:400;color:var(--ink)}
 /* 달력 */
@@ -399,14 +399,14 @@ var g=PF.gen.slice().sort(bn).map(sn),pk=PF.pick.slice().sort(bn).map(sn);
 if(tn>=3){h+='<div class="cd"><div class="xs" style="margin:0">나의 취향'+(PF.n>=10?' · 별점 '+PF.n+'개 기준':'')+'</div>';
 if(PF.n>=10){var l1=g.length&&pk.length?[jn(g)+'엔 후하고,',jn(pk)+'엔 박해요']:g.length?[jn(g)+'엔 후한 편이에요.']:pk.length?[jn(pk)+'엔 박한 편이에요.']:['뚜렷하게 쏠린 요소는 아직 없어요.'];
 h+='<div class="xhl">'+l1.map(function(x){return '<div>'+x+'</div>'}).join('')+'</div>'}
-if(avg&&H.n)h+='<div class="xhs xhx"><div class="xhk"><div class="xs" style="margin:0">별점 성향</div><div class="xhb">'+(avg>=4?'후한 편':avg>=3.3?'무난한 편':'짠 편')+'</div><div class="xs">평균 '+avg.toFixed(2)+(PF.n>=10?'<br>'+PF.mb.toFixed(1)+'점대가 '+PF.mp+'%':'')+'</div></div>'+hist(H,46,0,avg)+'</div>';
+if(avg&&H.n)h+='<div class="xhs xhx"><div class="xhk"><div class="xs" style="margin:0">별점 성향</div><div class="xhb">'+(avg>=4?'후한 편':avg>=3.3?'무난한 편':'짠 편')+'</div><div class="xs">평균 '+avg.toFixed(2)+(PF.n>=10?'<br>'+PF.mb.toFixed(1)+'점대 '+PF.mp+'%':'')+'</div></div>'+hist(H,46,0,0)+'</div>';
 var lk=ok.filter(function(x){return x[0].sh>=.6}).sort(function(a,b){return b[0].sh-a[0].sh}).slice(0,3),dk=ok.filter(function(x){return x[0].sh<.4}).sort(function(a,b){return a[0].sh-b[0].sh}).slice(0,3);
 var tg=function(l,c){return l.map(function(x){return '<span class="tag '+c+'">'+esc(TAGN[x[0].k]||x[0].k)+'<small>'+pct(x[0].sh)+'%</small></span>'}).join('')};
 if(lk.length||dk.length)h+='<div class="xhs">'+(lk.length?'<div class="xs" style="margin:0 0 8px">끌려요</div>'+tg(lk,'g'):'')+(dk.length?'<div class="xs" style="margin:'+(lk.length?'10px':'0')+' 0 8px">걸려요</div>'+tg(dk,'r'):'')+'</div>';
 var fa=[],wi=wk.indexOf(Math.max.apply(null,wk));
-if(evn>=10)fa.push([WN[wi]+'요일','가장 자주 읽는 요일']);
 var th={},tn=0;EV.forEach(function(e){if(e.t){var hh=new Date(e.t).getHours();th[hh]=(th[hh]||0)+1;tn++}});
-if(tn>=10){var bh=0;for(var hk in th)if(th[hk]>(th[bh]||0))bh=+hk;fa.push([(bh<6?'새벽':bh<12?'오전':bh<18?'오후':bh<22?'저녁':'밤')+' '+(bh%12||12)+'시대','가장 자주 읽는 시간대'])}
+if(tn>=10){var bh=0;for(var hk in th)if(th[hk]>(th[bh]||0))bh=+hk;fa.push([(bh<6?'새벽':bh<12?'오전':bh<18?'오후':bh<22?'저녁':'밤')+' '+(bh%12||12)+'시','가장 자주 읽는 시간'])}
+if(evn>=10)fa.push([WN[wi]+'요일','가장 자주 읽는 요일']);
 if(evn>=10){var t30=new Date(today()+'T00:00:00');t30.setDate(t30.getDate()-30);var c30=t30.getFullYear()+'-'+('0'+(t30.getMonth()+1)).slice(-2)+'-'+('0'+t30.getDate()).slice(-2);fa.push([EV.filter(function(e){return e.d>c30&&e.d<=today()}).length+'건','최근 30일 기록'])}
 if(evn>=10)fa.push([Math.round(evn/months().length)+'건','한 달 평균 기록']);
 
@@ -451,15 +451,16 @@ h+=flowCard(AS)+elemCard(AS);
 return h}
 function recTab(wk,WN,cnt,ms,H,ssc,avg){
 var evn=EV.length,mx=Math.max.apply(null,ms.map(function(m){return cnt[m]||0}).concat([1])),wm=Math.max.apply(null,wk.concat([1])),wi=wk.indexOf(Math.max.apply(null,wk)),h='';
-var hc=[0,0,0,0,0,0,0,0],tn=0,tmh='';EV.forEach(function(e){if(e.t){hc[Math.floor(new Date(e.t).getHours()/3)]++;tn++}});
-if(tn>=10){var hm=Math.max.apply(null,hc),hi=hc.indexOf(hm);tmh='<div class="xt" style="font-size:13px;margin-top:22px">시간대별</div><div class="bars" style="height:120px">'+hc.map(function(c,i){return '<div class="'+(i==hi?'cur':'')+'">'+c+'<span style="height:'+Math.round(c/hm*84)+'px"></span>'+(i*3)+'–'+(i*3+3)+'</div>'}).join('')+'</div>'}
+var hc=[0,0,0,0,0,0,0,0],h24=[],tn=0,tmh='';for(var q=0;q<24;q++)h24.push(0);EV.forEach(function(e){if(e.t){var q=new Date(e.t).getHours();h24[q]++;hc[Math.floor(q/3)]++;tn++}});
+if(tn>=10){var hm=Math.max.apply(null,hc),hi=hc.indexOf(hm),tb=S.tb==null?-1:S.tb;tmh='<div class="xt" style="margin-top:22px">시간대별</div><div class="bars" style="height:120px">'+hc.map(function(c,i){return '<div data-tb="'+i+'" role="button" tabindex="0" class="tbb '+(i==hi?'cur ':'')+(i==tb?'sel':'')+'">'+c+'<span style="height:'+Math.round(c/hm*84)+'px"></span>'+(i*3)+'–'+(i*3+3)+'</div>'}).join('')+'</div>';
+if(tb>=0){var hs=h24.slice(tb*3,tb*3+3),hx=Math.max.apply(null,hs.concat([1]));tmh+='<div class="tbs"><div class="tbh"><b>'+(tb*3)+'–'+(tb*3+3)+'시</b><span>'+hc[tb]+'건</span></div><div class="bars" style="height:90px;margin-top:8px">'+hs.map(function(c,j){return '<div class="'+(c==hx&&c>0?'cur':'')+'">'+c+'<span style="height:'+Math.max(2,Math.round(c/hx*60))+'px"></span>'+(tb*3+j)+'시</div>'}).join('')+'</div></div>'}}
 h+='<div class="cd"><div class="xt">월별</div><div class="bars" style="height:120px">'+ms.map(function(m,i){return '<div class="'+(i==ms.length-1?'cur':'')+'">'+(cnt[m]||0)+'<span style="height:'+Math.round((cnt[m]||0)/mx*84)+'px"></span>'+(+m.slice(5))+'월</div>'}).join('')+'</div>'+
-'<div class="xt" style="font-size:13px;margin-top:22px">요일별</div><div class="bars" style="height:120px">'+wk.map(function(c,i){return '<div class="'+(i==wi?'cur':'')+'">'+c+'<span style="height:'+Math.round(c/wm*84)+'px"></span>'+WN[i]+'</div>'}).join('')+'</div>'+tmh+'</div>';
+'<div class="xt" style="margin-top:22px">요일별</div><div class="bars" style="height:120px">'+wk.map(function(c,i){return '<div class="'+(i==wi?'cur':'')+'">'+c+'<span style="height:'+Math.round(c/wm*84)+'px"></span>'+WN[i]+'</div>'}).join('')+'</div>'+tmh+'</div>';
 if(H.n){var p3=0,mb=H.lo,k;for(k=H.lo;k<=H.hi;k+=.5){if(k>=3)p3+=H.b[k]||0;if((H.b[k]||0)>(H.b[mb]||0))mb=k}
 h+='<div class="cd"><div class="xt">별점 분포<small>평균 '+avg.toFixed(2)+'</small></div><div class="xs">'+mb+'점대에 '+pct(H.b[mb]/H.n)+'%가 몰려 있고, 3점 이상은 '+pct(p3/H.n)+'%예요.</div><div style="margin-top:14px">'+hist(H,90,1,0)+'</div></div>'}
 var sp=function(a){var t=0;a.forEach(function(x){t+=x[1]});return t?'<div class="xsp">'+a.filter(function(x){return x[1]}).map(function(x){return '<i style="flex:'+x[1]+';background:'+x[2]+'"></i>'}).join('')+'</div><div class="xlg">'+a.filter(function(x){return x[1]}).map(function(x){return '<span><i style="background:'+x[2]+'"></i>'+x[0]+' '+x[1]+'</span>'}).join('')+'</div>':''};
 var oc={};L.forEach(function(w){oc[own(w)]=(oc[own(w)]||0)+1});
-h+='<div class="cd"><div class="xt">작품 상태</div>'+sp([['완결',ssc['완결']||0,'var(--ink)'],['연재',ssc['연재']||0,'var(--y)'],['시즌 완결',ssc['시즌 완결']||0,'var(--mf)'],['하차',ssc['하차']||0,'var(--rf)'],['미지정',ssc['미지정']||0,'var(--grab)']])+'<div class="xt" style="font-size:13px;margin-top:22px">소장</div>'+sp([['소장',oc['소장']||0,'var(--rd)'],['미소장',oc['미소장']||0,'var(--grab)']])+'</div>';
+h+='<div class="cd"><div class="xt">작품 상태</div>'+sp([['완결',ssc['완결']||0,'#EBD58A'],['연재',ssc['연재']||0,'#B9D6C0'],['시즌 완결',ssc['시즌 완결']||0,'#B5CCE4'],['하차',ssc['하차']||0,'#E6B8AA'],['미지정',ssc['미지정']||0,'#C9C5B8']])+'<div class="xt" style="margin-top:22px">소장</div>'+sp([['소장',oc['소장']||0,'#F4C79E'],['미소장',oc['미소장']||0,'#D9DEE6']])+'</div>';
 return h}
 function statTab(){var sum=0,n=0,re=0,ssc={},cnt={},ms=months().slice(-8),wk=[0,0,0,0,0,0,0],WN=['월','화','수','목','금','토','일'];
 L.forEach(function(w){if(rt(w)>1)re++;ssc[grp(w)]=(ssc[grp(w)]||0)+1});
@@ -512,6 +513,7 @@ if(b=t.closest('[data-wi]')){$('wh').scrollTo({top:+b.dataset.wi*44,behavior:'sm
 if(b=t.closest('[data-ar]')){S.ar=b.dataset.ar;draw();return}
 if(b=t.closest('[data-aa]')){S.aa=b.dataset.aa;draw();return}
 if(b=t.closest('[data-wk]')){S.wk=b.dataset.wk;draw();return}
+if(b=t.closest('[data-tb]')){var ti=+b.dataset.tb;S.tb=S.tb===ti?null:ti;draw();return}
 if(b=t.closest('[data-sv]')){S.sv=b.dataset.sv;S.top=1;draw();return}
 if(b=t.closest('[data-ev]')){evSheet(+b.dataset.ev);return}
 if(b=t.closest('[data-sec]')){var k=b.dataset.sec;S.open[k]=!S.open[k];S.focus=0;draw();return}
