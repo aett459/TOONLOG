@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>웹툰 기록</title>
-<meta name="claude:search" content="웹툰 읽은 기록을 달력으로 보고, 작품별 회독과 별점을 남기는 개인 기록 앱입니다. 읽기, 달력, 모아보기, 통계 탭이 있고 통계는 취향, 작가, 기록 세 화면으로 나뉘어요. 취향에서는 나의 취향 요약, 요소별 온도(눌러서 근거 기록 보기), 메모에 자주 쓴 단어를, 작가에서는 작가별 평균 별점과 많이 읽은 작가를, 기록에서는 읽은 시기, 별점 분포, 작품 상태를 볼 수 있어요. 모아보기에서는 소장과 미소장 작품을 나눠 볼 수 있어요. 독서 기록 앱이나 웹툰 트래커와 비슷합니다.">
+<meta name="claude:search" content="웹툰 읽은 기록을 달력으로 보고, 작품별 회독과 별점을 남기는 개인 기록 앱입니다. 읽기, 달력, 모아보기, 통계 탭이 있고 통계는 취향, 작가, 기록 세 화면으로 나뉘어요. 취향에서는 나의 취향 요약, 요소별 온도(눌러서 근거 기록 보기), 메모에 자주 쓴 단어를, 작가에서는 작가별 평균 별점, 많이 읽은 작가, 별점 흐름, 작가별 요소 평가를, 기록에서는 읽은 시기, 별점 분포, 작품 상태를 볼 수 있어요. 모아보기에서는 소장과 미소장 작품을 나눠 볼 수 있어요. 독서 기록 앱이나 웹툰 트래커와 비슷합니다.">
 <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -196,7 +196,7 @@ html,body,button,input,select,textarea{touch-action:manipulation}button{-webkit-
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--gt:#8fc3a2;--rt:#f0a090;--tn:#3e3e44;--mf:#6e6e74}}
 :root[data-theme="dark"]{--gt:#8fc3a2;--rt:#f0a090;--tn:#3e3e44;--mf:#6e6e74}
 .xn{display:flex;gap:6px;margin:4px 0 14px}.xn button{flex:1;height:38px;border:0;border-radius:19px;background:var(--chip);font-size:13px;color:var(--st)}.xn .on{background:var(--tn);color:var(--ink);font-weight:700}
-.xt{font-size:15px;font-weight:700;letter-spacing:-.2px}.xt small{font-size:12px;font-weight:400;color:var(--sub);margin-left:6px;letter-spacing:0}.xs{font-size:12px;color:var(--sub);line-height:1.6;margin-top:4px;word-break:keep-all}.xs b{color:var(--ink);font-weight:500}.xnt{margin-top:14px;padding-top:12px;border-top:1px solid var(--ln)}
+.xfr{display:flex;align-items:center;gap:10px;height:34px;font-size:13px}.xfr>span{width:84px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.xfr>b{margin-left:auto;font-weight:400;font-size:12px;color:var(--sub);white-space:nowrap}.xt{font-size:15px;font-weight:700;letter-spacing:-.2px}.xt small{font-size:12px;font-weight:400;color:var(--sub);margin-left:6px;letter-spacing:0}.xs{font-size:12px;color:var(--sub);line-height:1.6;margin-top:4px;word-break:keep-all}.xs b{color:var(--ink);font-weight:500}.xnt{margin-top:14px;padding-top:12px;border-top:1px solid var(--ln)}
 .xhl{font-size:17px;font-weight:700;line-height:1.55;letter-spacing:-.4px;margin-top:8px;word-break:keep-all}
 .xhs{margin-top:18px;padding-top:16px;border-top:1px solid var(--ln)}.xhx{display:flex;gap:16px;align-items:flex-end}.xhk{flex:none;width:108px}.xhb{font-size:24px;font-weight:700;margin-top:2px}
 .xhw{position:relative;flex:1;min-width:0}.xhh{display:flex;gap:5px;align-items:flex-end}.xhh div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;font-size:10px;color:var(--sub)}.xhh em{font-style:normal;font-size:11px;color:var(--ink)}.xhh span{display:block;width:100%;border-radius:5px 5px 2px 2px;background:var(--bar)}.xhh .md{background:var(--y)}
@@ -353,10 +353,10 @@ function clauses0(l){l=l.replace(/무난한테(?=[\s,]|$)/g,'무난한데').repl
 function clauses(l){var out=[];clauses0(l).forEach(function(c){var cur=[],has=false;c.split(/\s+/).forEach(function(w){var isA=ASP.some(function(a){return a[1].test(w.replace(/훨씬/g,'').replace(/게\s?그림$/,'게'))});if(isA&&has&&cur.length&&!/(과|와|랑|하고|이나|(전개|스토리|작화|감정선|서사|연출|대사|캐디|설정|분위기)나)$/.test(cur[cur.length-1])&&sen(cur.join(' '))!=0){out.push(cur.join(' '));cur=[];has=false}cur.push(w);if(isA)has=true});if(cur.length)out.push(cur.join(' '))});return out}
 var XO=/소장|결제|1코|집중력|깊이|내용|메시지|결말|엔딩|각색|말투|매력|모먼트|(^|\s)L(이|은|위주|\s|$)|그래서\s?더/;
 var PFA=[];
-function profile(){var R=[],P={n:0,asp:[],gen:[],pick:[],hw:[],lw:[],hi:0,lo:0};L.forEach(function(w){var v=ls(w);if(v)R.push([w,v])});P.n=R.length;if(R.length<10)return P;
+function profile(LL){var f=!!LL;LL=LL||L;var R=[],P={n:0,asp:[],gen:[],pick:[],hw:[],lw:[],hi:0,lo:0};LL.forEach(function(w){var v=ls(w);if(v)R.push([w,v])});P.n=R.length;if(!f&&R.length<10)return P;
 var asp=ASP.map(function(a){return{k:a[0],re:a[1],p:0,n:0,pw:[],nw:[]}});
 /* 작품마다 요소별로 칭찬/아쉬움을 절 단위로 세고, 많은 쪽을 그 작품의 평가로 봐요 */
-L.forEach(function(w){var cnt=asp.map(function(){return[0,0]}),evs=asp.map(function(){return[]});
+LL.forEach(function(w){var cnt=asp.map(function(){return[0,0]}),evs=asp.map(function(){return[]});
 function put(ix,v,tx){ix.forEach(function(i){if(v==2){cnt[i][0]++;cnt[i][1]++}else cnt[i][v>0?0:1]++;evs[i].push([v,tx])})}
 w.r.forEach(function(r){var pend=[],ptx='',pl='',age=0,lh=[],lv=0,lt='',pp=false;
 /* 요소만 쓰고 ,, / ... 로 말을 끊은 건 아쉬움 쪽으로 봐요 */
@@ -425,6 +425,13 @@ var cw=WS[wi2][1],nm=WS[wi2][0],cmx=1,cmn=1e9,hwn={},lwn={};cw.forEach(function(
 h+='<div class="cd"><div class="xt">자주 쓴 단어</div><div class="seg wsg">'+WS.map(function(x,k){return '<button type="button" data-wk="'+x[0].slice(0,2)+'" class="'+(k==wi2?'on':'')+'" style="flex:auto;padding:0 10px">'+x[0].replace('하차 작품','하차')+'</button>'}).join('')+'</div>'+
 (cw.length?'<div class="xcl">'+cw.map(function(x){var s=cmx>cmn?12+8*(x[1]-cmn)/(cmx-cmn):14,c=nm=='높게 준 작품'?'g':nm=='낮게 준 작품'?'r':nm=='전체'?(hwn[x[0]]?'g':lwn[x[0]]?'r':'xc'):'xc';return '<span class="tag '+c+'" style="font-size:'+s.toFixed(1)+'px">'+esc(x[0])+'</span>'}).join('')+'</div>':'<div class="xs" style="margin-top:10px">아직 없어요.</div>')+'</div>';
 return h}
+function flowCard(AS){var rows=[];AS.al.forEach(function(x){if(x[1].r<3)return;var ws=L.filter(function(w){return ls(w)&&auths(w).indexOf(x[0])>=0}).sort(function(a,b){var p=lastd(a),q=lastd(b);return p<q?-1:p>q?1:0});if(ws.length<3)return;rows.push({a:x[0],v:ws.map(ls)})});
+if(rows.length<3)return '';rows.forEach(function(r){r.d=r.v[r.v.length-1]-r.v[0]});rows.sort(function(a,b){return Math.abs(b.d)-Math.abs(a.d)||b.v.length-a.v.length||(a.a<b.a?-1:1)});
+return '<div class="cd"><div class="xt">별점 흐름</div><div style="margin-top:8px">'+rows.slice(0,6).map(function(r){var n=r.v.length,pts=r.v.map(function(y,i){return[(6+i*80/(n-1)).toFixed(1),(24-(y-.5)/4.5*20).toFixed(1)]}),c=r.d>0?'var(--gf)':r.d<0?'var(--rf)':'var(--mf)';
+return '<div class="xfr"><span>'+esc(r.a)+'</span><svg width="92" height="28" viewBox="0 0 92 28" aria-hidden="true"><polyline points="'+pts.map(function(q){return q.join(',')}).join(' ')+'" fill="none" style="stroke:var(--bar)" stroke-width="1.5"/>'+pts.map(function(q,i){return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="4" style="fill:'+(i==n-1?c:'var(--mf)')+'"/>'}).join('')+'</svg><b>'+r.v[0].toFixed(1)+' → '+r.v[n-1].toFixed(1)+'</b></div>'}).join('')+'</div></div>'}
+function elemCard(AS){var list=[];AS.al.forEach(function(x){if(x[1].r<3)return;var ws=L.filter(function(w){return auths(w).indexOf(x[0])>=0}),P=profile(ws),t=P.asp.filter(function(a){return a.p+a.n>=2}).sort(function(a,b){return b.p+b.n-a.p-a.n}).slice(0,4);if(t.length)list.push({a:x[0],t:t,m:t.reduce(function(s,a){return s+a.p+a.n},0)})});
+if(!list.length)return '';list.sort(function(a,b){return b.m-a.m||(a.a<b.a?-1:1)});list=list.slice(0,5);var cur=list[0];list.forEach(function(x){if(x.a==S.aa)cur=x});
+return '<div class="cd"><div class="xt">작가별 요소 평가</div><div class="seg wsg">'+list.map(function(x){return '<button type="button" data-aa="'+esc(x.a)+'" class="'+(x==cur?'on':'')+'" style="flex:auto;padding:0 10px">'+esc(x.a)+'</button>'}).join('')+'</div><div class="xcl">'+cur.t.map(function(a){var c=a.p>a.n?'g':a.n>a.p?'r':'xc';return '<span class="tag '+c+'">'+esc(sn(a.k))+' '+(a.p?'▲'+a.p:'')+(a.p&&a.n?' ':'')+(a.n?'▼'+a.n:'')+'</span>'}).join('')+'</div></div>'}
 function authTab(avg){
 var AS=aStat('전체'),AR=aStat(S.ar||'전체'),RO=['전체','글','그림','원작'],rn_=S.ar||'전체',h='';
 var q=AS.al.filter(function(x){return x[1].r>=3}),lab='3작품 이상';if(q.length<3){q=AS.al.filter(function(x){return x[1].r>=2});lab='2작품 이상'}
@@ -438,6 +445,7 @@ if(ln.length)h+='<div class="xs xnt" style="font-size:13px;color:var(--ink);line
 var seg='<div class="seg wsg">'+RO.map(function(r){return '<button type="button" data-ar="'+r+'" class="'+(rn_==r?'on':'')+'">'+(r=='전체'?r:r=='원작'?'원작가':r+'작가')+'</button>'}).join('')+'</div>';
 var dif=function(v){if(!avg)return '<em></em>';var d=v-avg,s=Math.abs(d)<.15?['z','비슷']:d>0?['up','+'+d.toFixed(1)]:['dn','−'+Math.abs(d).toFixed(1)];return '<em class="'+s[0]+'">'+s[1]+'</em>'};
 h+='<div class="cd"><div class="xt">많이 읽은 작가</div>'+seg+(AR.top.length?'<div class="cr h" style="margin-top:8px"><b></b><span>작품</span><span class="sc">별점</span><em>대비</em></div>'+AR.top.map(function(x){var o=x[1];return '<div class="cr"><b>'+esc(x[0])+'</b><span>'+o.n+'작품</span><span class="sc">'+(o.r?(o.s/o.r).toFixed(2):'-')+'</span>'+(o.r?dif(o.s/o.r):'<em></em>')+'</div>'}).join(''):'<div class="ft" style="margin-top:10px">해당하는 작가가 없어요.</div>')+'</div>';
+h+=flowCard(AS)+elemCard(AS);
 return h}
 function recTab(wk,WN,cnt,ms,H,ssc,avg){
 var evn=EV.length,mx=Math.max.apply(null,ms.map(function(m){return cnt[m]||0}).concat([1])),wm=Math.max.apply(null,wk.concat([1])),wi=wk.indexOf(Math.max.apply(null,wk)),h='';
@@ -498,6 +506,7 @@ if(b=t.closest('[data-fk]')){fsheet(b.dataset.fk);return}
 if(b=t.closest('[data-pk]')){var pk=b.dataset.pk,pv=b.dataset.pv;S[pk]=pv;draw();close();return}
 if(b=t.closest('[data-wi]')){$('wh').scrollTo({top:+b.dataset.wi*44,behavior:'smooth'});return}
 if(b=t.closest('[data-ar]')){S.ar=b.dataset.ar;draw();return}
+if(b=t.closest('[data-aa]')){S.aa=b.dataset.aa;draw();return}
 if(b=t.closest('[data-wk]')){S.wk=b.dataset.wk;draw();return}
 if(b=t.closest('[data-sv]')){S.sv=b.dataset.sv;S.top=1;draw();return}
 if(b=t.closest('[data-ev]')){evSheet(+b.dataset.ev);return}
