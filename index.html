@@ -224,10 +224,10 @@ html,body,button,input,select,textarea{touch-action:manipulation}button{-webkit-
 .fc .tri{display:inline-block;width:0;height:0;margin-left:4px;border-left:5.25px solid transparent;border-right:5.25px solid transparent;border-top:6.5px solid currentColor;vertical-align:1.75px}
 
 .mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px;margin:4px -21px 8px}
-.mg button{border:0;background:none;padding:0;text-align:center;min-width:0}
+.mg button{-webkit-touch-callout:none;border:0;background:none;padding:0;text-align:center;min-width:0}
 .mth{display:block;height:82px;overflow:hidden;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:6px 7px;text-align:left;font-size:5px;line-height:1.6;pointer-events:none}
 .mth>div:first-child{font-size:7.5px;font-weight:700;margin-bottom:2px}.mth img{max-width:100%;border-radius:4px}
-.mg button>b,.mg small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mg button>b{font-size:13px;font-weight:500;margin-top:6px}.mg small{font-size:11px;color:var(--sub)}
+.mg button>b,.mg small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mg button>b{font-size:13px;font-weight:500;margin-top:6px}.mg small{font-size:11px;color:var(--sub)}.mg button.drag{transform:scale(1.08);opacity:.75;transition:transform .15s}
 #me{position:fixed;left:0;right:0;top:0;height:100%;z-index:15;background:var(--sf);display:none;flex-direction:column;max-width:520px;margin:0 auto;padding-top:env(safe-area-inset-top,0px)}#me.on{display:flex}
 .mbar{order:-2;display:flex;justify-content:space-between;align-items:center;padding:8px 16px}.mbar .pill{height:44px;border-radius:22px;padding:0 6px}.mbar .pill button{width:44px;height:40px}
 .mbk{width:44px;height:44px;border-radius:22px;border:1px solid var(--bd);background:var(--sf);display:flex;align-items:center;justify-content:center;padding:0}
@@ -630,10 +630,17 @@ function msave(){try{localStorage.setItem('wt3_memo',JSON.stringify(MEMO))}catch
 function mbox(m){var d=document.createElement('div');d.innerHTML=mclean(m.h);return d}
 function mlines(m){return [].map.call(mbox(m).childNodes,function(n){return n.textContent.trim()}).filter(Boolean)}
 function mdate(t){var d=new Date(t),n=new Date(),y=new Date(n.getFullYear(),n.getMonth(),n.getDate()-1);if(d.toDateString()==n.toDateString())return '오늘';if(d.toDateString()==y.toDateString())return '어제';return d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()+'.'}
-function mlist(){var q=mq.trim().toLowerCase(),l=MEMO.filter(function(m){return !q||mbox(m).textContent.toLowerCase().indexOf(q)>=0}).sort(function(a,b){return b.t-a.t});
+function mlist(){var q=mq.trim().toLowerCase(),l=MEMO.filter(function(m){return !q||mbox(m).textContent.toLowerCase().indexOf(q)>=0}).sort(function(a,b){return (b.o||b.t)-(a.o||a.t)});
 var grid=function(a){return '<div class="mg">'+a.map(function(m){return '<button data-mo="'+m.id+'"><span class="mth">'+mclean(m.h)+'</span><b>'+esc(mlines(m)[0]||'새로운 메모')+'</b><small>'+mdate(m.t)+'</small></button>'}).join('')+'</div>'};
 if(!l.length)return '<div class="emp">'+(q?'검색 결과가 없어요.':'<b>메모가 없어요</b>검색창 옆 + 버튼으로 새 메모를 써 보세요.')+'</div>';
 return [['m:p','고정된 메모',1],['m:n','메모',0]].map(function(g){var a=l.filter(function(m){return !!m.p==!!g[2]});if(!a.length)return '';var op=S.open[g[0]]!==false;if(S.open[g[0]]===undefined)S.open[g[0]]=true;if(g[2])return '<div class="sh">'+g[1]+' · '+a.length+'</div>'+grid(a);return '<button class="sh'+(op?' op':'')+'" data-sec="'+g[0]+'">'+g[1]+' · '+a.length+'<span>▶</span></button>'+(op?grid(a):'')}).join('')}
+(function(){var el=null,tm,x0,y0,on=false,moved=false,block=0,bd=document.getElementById('bd');
+function stop(){clearTimeout(tm);if(on){el.classList.remove('drag');block=Date.now()+400;if(moved){var ids=[].map.call(el.parentNode.children,function(b){return +b.dataset.mo}),l=ids.map(function(id){return MEMO.filter(function(m){return m.id==id})[0]}),k=l.map(function(m){return m.o||m.t}).sort(function(a,b){return b-a});l.forEach(function(m,i){if(i&&k[i]>=k[i-1])k[i]=k[i-1]-1;m.o=k[i]});msave()}}el=null;on=false;moved=false}
+bd.addEventListener('touchstart',function(e){stop();var b=e.target.closest('.mg [data-mo]');if(!b||mq||e.touches.length>1)return;el=b;x0=e.touches[0].clientX;y0=e.touches[0].clientY;tm=setTimeout(function(){on=true;el.classList.add('drag');if(navigator.vibrate)navigator.vibrate(10)},400)},{passive:true});
+bd.addEventListener('touchmove',function(e){if(!el)return;var x=e.touches[0].clientX,y=e.touches[0].clientY;if(!on){if(Math.abs(x-x0)>8||Math.abs(y-y0)>8)stop();return}e.preventDefault();var r=bd.getBoundingClientRect();if(y<r.top+60)bd.scrollTop-=10;else if(y>r.bottom-60)bd.scrollTop+=10;var h=document.elementFromPoint(x,y),t=h&&h.closest('[data-mo]');if(!t||t==el||t.parentNode!=el.parentNode)return;var p=el.parentNode,a=[].slice.call(p.children);p.insertBefore(t,a.indexOf(t)>a.indexOf(el)?el:el.nextSibling);moved=true},{passive:false});
+bd.addEventListener('touchend',stop);bd.addEventListener('touchcancel',stop);
+bd.addEventListener('click',function(e){if(Date.now()<block&&e.target.closest('[data-mo]')){e.stopPropagation();e.preventDefault()}},true);
+bd.addEventListener('contextmenu',function(e){if(e.target.closest('[data-mo]'))e.preventDefault()})})();
 function memoTab(){return '<div class="ti tm"><div><h1>메모</h1><div class="sub">'+MEMO.length+'개의 메모</div></div><div class="tb2" style="margin-right:13px"><div class="sb2'+(mq?' has':'')+'" style="margin-right:0"><input class="in" type="search" id="mq" value="'+esc(mq)+'" aria-label="메모 검색" autocomplete="off" autocorrect="off" enterkeyhint="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><button class="sx" data-mc aria-label="검색어 지우기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div><button id="madd" aria-label="새 메모">+</button></div></div><div id="mls">'+mlist()+'</div>'}
 function mcur(){return MEMO.filter(function(m){return m.id==mid})[0]}
 function memoOpen(id){var m;if(id){mid=id;m=mcur()}else{m={id:Date.now(),p:0,t:Date.now(),h:'<div><br></div>'};MEMO.push(m);mid=m.id}
