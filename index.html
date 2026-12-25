@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>웹툰 기록</title>
-<meta name="claude:search" content="웹툰 읽은 기록을 달력으로 보고, 작품별 회독과 별점을 남기는 개인 기록 앱입니다. 메모, 읽기, 모아보기, 달력, 통계 탭이 있고 통계는 취향, 작가, 기록, 소설 네 화면이에요. 취향은 나의 취향 요약, 요소별 온도, 자주 쓴 단어를, 작가는 작가별 평균 별점과 별점 흐름을, 기록은 읽은 시기와 별점 분포를, 소설은 소설 감상 분석(취향 요약, 올리고 깎는 요소, 출판사별 별점, 재독 변화)을 보여줘요. 모아보기에서는 소장과 미소장 작품을 나눠 볼 수 있어요. 독서 기록 앱이나 웹툰 트래커와 비슷합니다.">
+<meta name="claude:search" content="웹툰 읽은 기록을 달력과 최신순 목록으로 보고, 작품별 회독과 별점을 남기는 개인 기록 앱입니다. 메모, 읽기, 모아보기, 달력, 통계 탭이 있고 통계는 취향, 작가, 기록, 소설 네 화면이에요. 취향은 나의 취향 요약, 요소별 온도, 자주 쓴 단어를, 작가는 작가별 평균 별점과 별점 흐름을, 기록은 읽은 시기와 별점 분포를, 소설은 소설 감상 분석(취향 요약, 올리고 깎는 요소, 출판사별 별점, 재독 변화)을 보여줘요. 모아보기에서는 소장과 미소장 작품을 나눠 볼 수 있어요. 독서 기록 앱이나 웹툰 트래커와 비슷합니다.">
 <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -83,6 +83,11 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;strok
 .vt{display:flex;flex-direction:column;align-items:center;flex:none;width:12px;height:56px;font-size:8px;line-height:12px;border-radius:4px;color:#3a3a3a;overflow:hidden;white-space:nowrap;padding:3px 0;text-align:start}
 .lg{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 12px;font-size:11px;color:var(--sub)}.lg span{display:inline-flex;align-items:center;gap:5px}.lg i{width:10px;height:10px;border-radius:3px;display:block}
 .emp{padding:48px 24px;text-align:center;color:var(--sub);font-size:14px;line-height:1.75}.emp b{display:block;color:var(--ink);font-size:16px;margin-bottom:6px}
+@media(max-width:374px){.pill span{min-width:76px}.tb2{gap:4px}}
+.os{color:#3a3a3a;border-radius:5px;padding:1px 6px}
+.ti.gh{align-items:center}.vsw{display:flex;padding:3px;border:1px solid var(--bd);border-radius:999px;background:var(--sf)}.vsw button{height:32px;padding:0 14px;border:0;border-radius:999px;background:none;font-size:13px;color:var(--sub)}.vsw button.on{background:var(--chip);color:var(--ink);font-weight:700}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:36px;margin:0 -13px 14px}.nav b{display:block;font-size:15px}.nav span{display:block;font-size:12px;color:var(--sub)}
+.rb{width:36px;height:36px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid var(--bd);background:var(--sf);color:var(--ink)}.rb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 /* 하단 탭 / 추가 버튼 */
 .tabs{display:flex;border-top:1px solid var(--ln);background:var(--sf);padding:8px 8px calc(10px + env(safe-area-inset-bottom,0px))}
 .tab{flex:1;height:56px;border:0;background:none;font-size:11px;color:var(--dim);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
@@ -307,9 +312,18 @@ h+='<button class="sh rd'+(op?' op':'')+(l.length?'':' z')+'" data-sec="'+k+'">'
 if(op)h+=l.map(function(w){return wrow(w,idx(w),0,(w.r.length?fd(lastd(w))+' · '+rt(w)+'회독':'아직 읽지 않았어요')+' · '+own(w))}).join('')});
 if(S.rf!='읽을 예정'){var kr='r:읽는 중',opr=S.open[kr],rl=R.slice().sort(cmp);h+='<button class="sh gr'+(opr?' op':'')+(rl.length?'':' z')+'" data-sec="'+kr+'">읽는 중 · '+rl.length+'<span>▶</span></button>';if(opr)h+=rl.map(function(w){var d=Math.max(0,Math.floor((new Date(today())-new Date(lastd(w)))/864e5));return wrow(w,idx(w),0,'마지막 '+fd(lastd(w))+' · '+rt(w)+'회독 · <span style="color:var(--ink);font-weight:500">'+(d?d+'일 전':'오늘')+'</span> · '+own(w)).replace('</b>',(w.a?'<span class="au" style="margin-left:0"> · ':'<span class="au">')+grp(w)+'</span></b>')}).join('')}
 return h}
-function calTab(){ymv();
+function ghead(){return '<div class="ti gh"><h1>기록</h1><div class="vsw">'+['달력','목록'].map(function(t,i){var on=(S.list?1:0)==i;return '<button'+(on?' class="on" aria-pressed="true"':' data-a="lv"')+'>'+t+'</button>'}).join('')+'</div></div>'}
+function mnav(mine){var d={};mine.forEach(function(e){d[e.d]=1});
+var arw=function(a,l,p){return '<button class="rb" data-a="'+a+'" aria-label="'+l+'"><svg viewBox="0 0 24 24"><path d="'+p+'"/></svg></button>'};
+return '<div class="nav"><div><b>'+ymlbl()+'</b><span>'+Object.keys(d).length+'일 · '+nb(mine)+'개</span></div><div class="tb2">'+arw('pm','이전 달','M15 5l-7 7 7 7')+'<button class="tdy'+(S.ym==today().slice(0,7)&&(S.list||S.day==today())?' dis':'')+'" data-a="td">오늘</button>'+arw('nm','다음 달','M9 5l7 7-7 7')+'</div></div>'}
+function listTab(){ymv();var mine=EV.filter(function(e){return e.d.slice(0,7)==S.ym}),h=ghead()+mnav(mine);
+if(!mine.length)return h+'<div class="emp"><b>이 달의 기록이 없어요</b>화살표를 눌러 다른 달을 확인해 보세요</div>';
+mine.forEach(function(e){var w=L[e.i];
+h+='<button class="it" data-i="'+e.i+'"><div class="m"><b>'+esc(w.t)+(w.a?' <span class="au">'+esc(w.a)+'</span>':'')+'</b><div class="s">'+fd(e.d)+' · <span class="os" style="background:'+(OC[e.o]||'#E7E4DA')+'">'+(e.o||'상태 미지정')+'</span> '+rn(w,e.k)+'회독</div>'+(e.n?'<div class="s">'+esc(e.n)+'</div>':'')+'</div>'+gauge(e.s)+'</button>'});
+return h}
+function calTab(){if(S.list)return listTab();ymv();
 var mine=EV.filter(function(e){return e.d.slice(0,7)==S.ym}),by={};mine.forEach(function(e){(by[+e.d.slice(8)]=by[+e.d.slice(8)]||[]).push(e)});
-var h='<div class="ti"><div><h1>달력</h1><div class="sub">'+Object.keys(by).length+'일 · '+nb(mine)+'개</div></div><div class="tb2"><button class="tdy'+(S.ym==today().slice(0,7)&&S.day==today()?' dis':'')+'" data-a="td">오늘</button>'+pill()+'</div></div>'+'<div class="lg">'+OUT.map(function(s){return '<span><i style="background:'+OC[s]+'"></i>'+s+'</span>'}).join('')+'<span><i style="background:#E7E4DA"></i>상태 미지정</span>'+'</div>';
+var h=ghead()+mnav(mine)+'<div class="lg">'+OUT.map(function(s){return '<span><i style="background:'+OC[s]+'"></i>'+s+'</span>'}).join('')+'<span><i style="background:#E7E4DA"></i>상태 미지정</span>'+'</div>';
 var y=+S.ym.slice(0,4),mo=+S.ym.slice(5)-1,f=new Date(y,mo,1).getDay(),n=new Date(y,mo+1,0).getDate(),t=today();
 h+='<div class="wk">'+'일월화수목금토'.split('').map(function(d){return '<span>'+d+'</span>'}).join('')+'</div><div class="cal">';
 for(var i=0;i<f;i++)h+='<div class="cell e"></div>';
@@ -516,8 +530,8 @@ while(rest.length){var row=[rest.shift()],u=row[0].w;for(var i=0;i<rest.length;)
 rows.forEach(function(o){o.r.forEach(function(x){box.appendChild(x.b)})})}
 window.addEventListener('resize',fitAA);
 function draw(){build();var y=$('bd').scrollTop,T=S.tab;$('bd').innerHTML=T=='m'?memoTab():T=='r'?readTab():T=='c'?calTab():T=='o'?(S.sub?subTab():colTab()):statTab();$('fab').style.display=T=='r'?'block':'none';$('fab').setAttribute('aria-label',T=='m'?'새 메모':'작품 추가');
-var I={m:'<path d="M6 3h12a1 1 0 011 1v16a1 1 0 01-1 1H6a1 1 0 01-1-1V4a1 1 0 011-1zM8.5 8h7M8.5 12h7M8.5 16h4"/>',r:'<path d="M3 6.5C5.5 5 8.5 5 12 7c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 7v12.5"/>',c:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',o:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',s:'<path d="M5 20V10M12 20V4M19 20v-7"/>',g:'<path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/>'};
-$('tb').innerHTML=[['m','메모'],['r','읽기'],['o','모아보기'],['c','달력'],['s','통계']].map(function(t){return '<button class="tab'+(T==t[0]?' on':'')+'" data-tab="'+t[0]+'"><svg class="ic" viewBox="0 0 24 24">'+I[t[0]]+'</svg><span>'+t[1]+'</span></button>'}).join('');$('bd').scrollTop=S.top?0:y;S.top=0;
+var I={m:'<path d="M6 3h12a1 1 0 011 1v16a1 1 0 01-1 1H6a1 1 0 01-1-1V4a1 1 0 011-1zM8.5 8h7M8.5 12h7M8.5 16h4"/>',r:'<path d="M3 6.5C5.5 5 8.5 5 12 7c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 7v12.5"/>',c:'<circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><path d="M6 8v8M11 6h9M11 18h9"/>',o:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',s:'<path d="M5 20V10M12 20V4M19 20v-7"/>',g:'<path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/>'};
+$('tb').innerHTML=[['m','메모'],['r','읽기'],['o','모아보기'],['c','기록'],['s','통계']].map(function(t){return '<button class="tab'+(T==t[0]?' on':'')+'" data-tab="'+t[0]+'"><svg class="ic" viewBox="0 0 24 24">'+I[t[0]]+'</svg><span>'+t[1]+'</span></button>'}).join('');$('bd').scrollTop=S.top?0:y;S.top=0;
 var q=$('q');if(q&&S.focus){q.focus();q.setSelectionRange(q.value.length,q.value.length)}fitAA();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAA)}
 var kp=0;function sheet(h){var c=$('sc'),s=$('sh'),o=s.classList.contains('on');c.innerHTML='<div class="grab"></div>'+h;if(!o){c.style.transition='none';c.style.transform='';s.style.background=''}s.classList.add('on');document.documentElement.classList.add('lock');if(kp)kp=0;else c.scrollTop=0}
 function close(){$('sc').scrollTop=0;$('sh').classList.remove('on');$('sc').style.transform='';$('sh').style.background='';document.documentElement.classList.remove('lock')}
@@ -577,6 +591,8 @@ if(b=t.closest('.it')){detail(+b.dataset.i);return}
 if(t.closest('#fab')){if(S.tab=='m')memoOpen();else aform();return}
 if(b=t.closest('[data-a]')){var a=b.dataset.a,ms=months(),ix=ms.indexOf(S.ym);
 if(a=='pm'&&ix>0){S.ym=ms[ix-1];S.day=S.ym==today().slice(0,7)?today():''}if(a=='nm'&&ix<ms.length-1){S.ym=ms[ix+1];S.day=S.ym==today().slice(0,7)?today():''}
+
+if(a=='lv'){S.list=S.list?0:1;S.ln=50;S.top=1}
 if(a=='td'){S.ym=today().slice(0,7);S.day=today()}
 if(a=='sback'){sback();return}
 if(a=='wok'){var wi=Math.max(0,Math.min(WO.length-1,Math.round($('wh').scrollTop/44)));S.sk=WO[wi][0];S.sd=WO[wi][1];draw();close();return}
