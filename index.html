@@ -343,7 +343,6 @@ function colTab(){var h='<div class="ti tm"><div><h1>모아보기</h1><div class
 return h+'<div id="lst">'+colList()+'</div>'}
 var SKL={rd:'완독',mt:'수정',sc:'별점'},FO={fa:['연재 상태',['전체','연재','시즌 완결','완결','하차','미지정']],fr:['읽은 상태',['전체','읽을 예정','시즌 완독','완독','하차']],fh:['소장 여부',['전체','소장','미소장']],fp:['별점',['전체','5.0','4.5','4.0','3.5','3.0','2.5','2.0','1.5','1.0','0.5']]};
 var WO=[['rd',1],['rd',0],['mt',1],['mt',0],['sc',1],['sc',0]];
-function whs(){var w=$('wh');if(!w)return;var p=w.scrollTop/44;[].forEach.call(w.children,function(c,i){var d=Math.abs(i-p);c.style.opacity=Math.max(.3,1-d*.3);c.style.color=d<.5?'var(--ink)':'';c.style.fontWeight=d<.5?'700':'400';c.style.transform='scale('+(1-.06*Math.min(d,2))+')'})}
 function mtv(w){return w.mt||(lastd(w)?Date.parse(lastd(w)):0)||0}
 function cmpf(){var k=S.sk,d=S.sd?-1:1;return function(a,b){var x,y;if(k=='sc'){x=ls(a);y=ls(b)}else if(k=='mt'){x=mtv(a);y=mtv(b)}else{x=lastd(a);y=lastd(b)}if(!x!=!y)return x?-1:1;if(x!=y)return(x<y?-1:1)*d;return a.t.localeCompare(b.t,'ko')}}
 function sbt(w){if(S.sk!='mt')return '';var m=mtv(w);if(!m)return '';var d=new Date(m);return '수정 '+String(d.getFullYear()).slice(2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+('0'+d.getDate()).slice(-2)}
@@ -361,7 +360,7 @@ return '<button class="bkb" data-a="sback"><svg class="ic" viewBox="0 0 24 24"><
 function evSheet(i){var a=PFA[i];if(!a)return;sub=0;
 var gs=function(ti,l){if(!l.length)return '';return '<div style="margin-top:14px"></div>'+l.slice(0,40).map(function(x){return '<div style="padding:10px 0;border-top:1px solid var(--ln)"><b style="font-size:14px">'+esc(x.t)+'</b><div class="cap" style="margin-top:2px">칭찬 '+x.g+' · 아쉬움 '+x.b+'</div>'+x.e.slice(0,4).map(function(y){return '<div class="nt" style="margin-top:4px"><span style="font-size:.65em;vertical-align:.15em;color:'+(y[0]==2?'#B8923A':y[0]>0?'#5F9272':'#C8705A')+'">'+(y[0]==2?'▲▼':y[0]>0?'▲':'▼')+'</span> '+esc(y[1])+'</div>'}).join('')+(x.e.length>4?'<div class="cap">외 '+(x.e.length-4)+'개</div>':'')+'</div>'}).join('')+(l.length>40?'<div class="cap">외 '+(l.length-40)+'작품</div>':'')};
 sheet('<h1 style="font-size:20px;margin:0 0 4px">'+esc(a.k)+' 근거</h1>'+gs('칭찬으로 센 작품',a.pw)+gs('아쉬움으로 센 작품',a.nw)+'<div class="ln" style="margin-top:20px"><button class="btn o" data-a="x">닫기</button></div>')}
-function fsheet(k){sub=0;var h;if(k=='so'){var ci=0;WO.forEach(function(o,n){if(o[0]==S.sk&&o[1]==S.sd)ci=n});h='<h1 style="font-size:20px;margin:0 0 8px">정렬</h1><div class="wp"><div class="wh" id="wh">'+WO.map(function(o,n){return '<div data-wi="'+n+'">'+SKL[o[0]]+' '+(o[1]?'▼':'▲')+'</div>'}).join('')+'</div></div><button class="okb" data-a="wok" aria-label="적용"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button>';sheet(h);var w=$('wh');w.scrollTop=ci*44;whs();w.addEventListener('scroll',whs);return}
+function fsheet(k){sub=0;var h;if(k=='so'){h='<h1 style="font-size:20px;margin:0 0 8px">정렬</h1><div class="opl">'+WO.map(function(o,n){return '<button data-wi="'+n+'" class="'+(o[0]==S.sk&&o[1]==S.sd?'on':'')+'">'+SKL[o[0]]+' '+(o[1]?'▼':'▲')+'</button>'}).join('')+'</div>'}
 else{var f=FO[k];h='<h1 style="font-size:20px;margin:0 0 8px">'+f[0]+'</h1><div class="opl'+(k=='fp'?' lim':'')+'">'+f[1].map(function(x){return '<button data-pk="'+k+'" data-pv="'+x+'" class="'+(S[k]==x?'on':'')+'">'+x+'</button>'}).join('')+'</div>'}sheet(h);var ol=document.querySelector('.opl.lim'),on=ol&&ol.querySelector('.on');if(on)ol.scrollTop=Math.max(0,on.offsetTop-ol.offsetTop-104)}
 function sback(){if(S.hp&&history.state&&history.state.sub){history.back()}else{S.sub='';S.hp=0;draw();$('bd').scrollTop=S.hy||0}}
 var STOP={};'너무 진짜 그냥 약간 조금 정말 많이 그리고 하지만 근데 이거 있다 없다 같다 같은 보다 되는 있는 없는 때문 그래서 계속 완전 그런 이런 아주 매우 다시 이번 이게 이건 그게 하는데 하면 해도 했는데 있음 없음 느낌 생각 부분 정도 이야기가 이후 뭔가 그래도 그러나 그리고는 보면 보니 보는 봤는데 봤다 읽고 읽는 읽다 읽었다 읽음 좋다 좋은 좋음 좋았다 좋았음 좋아 재밌다 재밌는 재밌음 재밌어 재밌어요 재미있다 재미있는 좋고 좋네 좋아서 좋았고 좋았어 재밌고 재밌네 재밌었다 재밌었음 하차 공이 수가 공은 수는 공도 수도 공의 수의 공을 수를 그래 나오다 나오는 나오면 아닌데'.concat(' 씬도 씬은 씬이 씬을 씬만 씬에').concat(' 나름 엄청 자기 은데 한데 은편 편인데 좋은데 괜찮은데 갈수록 뒤로 자체 전체적 전체적인 가끔 거의 특히 처음 나중 혼자 아님 아니다 아니 아니라 아니었음 없고 않음 없어서 없는데 있긴 있고 있어서 하는 그럼 그렇다 왜케 아무리 그런지 후기 점점 제일 전혀 딱히 많고 부분들 초반 마음 내용 스타일 장면 과거 외전 본편 단편 에필로그 소장 작가 웹툰 소설 하는데 같음 같은데 그리다').split(' ').forEach(function(x){STOP[x]=1});
@@ -578,7 +577,7 @@ if(b=t.closest('[data-rf]')){S.rf=b.dataset.rf;draw();return}if(b=t.closest('[da
 if(b=t.closest('[data-sub]')){S.hy=$('bd').scrollTop;S.sub=b.dataset.sub;try{history.pushState({sub:S.sub},'');S.hp=1}catch(e){S.hp=0}S.top=1;S.focus=0;draw();return}
 if(b=t.closest('[data-fk]')){fsheet(b.dataset.fk);return}
 if(b=t.closest('[data-pk]')){var pk=b.dataset.pk,pv=b.dataset.pv;S[pk]=pv;draw();close();return}
-if(b=t.closest('[data-wi]')){$('wh').scrollTo({top:+b.dataset.wi*44,behavior:'smooth'});return}
+if(b=t.closest('[data-wi]')){var o=WO[+b.dataset.wi];S.sk=o[0];S.sd=o[1];draw();close();return}
 if(b=t.closest('[data-ar]')){S.ar=b.dataset.ar;draw();return}
 if(b=t.closest('[data-aa]')){S.aa=b.dataset.aa;draw();return}
 if(b=t.closest('[data-wk]')){S.wk=b.dataset.wk;draw();return}
@@ -602,7 +601,6 @@ if(a=='pm'&&ix>0){S.ym=ms[ix-1];S.day=S.ym==today().slice(0,7)?today():''}if(a==
 if(a=='lv'){S.list=S.list?0:1;S.ln=50;S.top=1}
 if(a=='td'){S.ym=today().slice(0,7);S.day=today()}
 if(a=='sback'){sback();return}
-if(a=='wok'){var wi=Math.max(0,Math.min(WO.length-1,Math.round($('wh').scrollTop/44)));S.sk=WO[wi][0];S.sd=WO[wi][1];draw();close();return}
 if(a=='qclr'){S.q='';S.focus=1;draw();return}
 if(a=='x'){close();return}
 if(a=='bk'){back();return}
