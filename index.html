@@ -274,7 +274,7 @@ function grp(w){return w.dr?'하차':w.ss||'미지정'}
 function norm(w){w.ss=MAPSS[w.ss]||w.ss||'';if(w.ss=='재독 예정'){w.ss='완결';if(w.re==null)w.re=1}if(w.ss=='하차'){w.ss='완결';if(w.dr==null)w.dr=1}w.re=w.re?1:0;w.dr=w.dr?1:0;return w}
 function rsel(v){return '<div class="stp"><button type="button" data-rs="-1" aria-label="0.1 내리기">−</button><b id="f4v">'+(v?v.toFixed(1):'없음')+'</b><button type="button" data-rs="1" aria-label="0.1 올리기">+</button><input type="hidden" id="f4" value="'+v+'"></div><input class="rg" id="f4r" type="range" min="0" max="5" step="0.1" value="'+(v||0)+'" aria-label="별점 조절">'}
 function ctrow(d){return d.ct?'<div class="tgl" id="ctw" style="margin-bottom:14px'+(d.o=='읽는 중'?'':';display:none')+'"><div><b>이어서 읽기</b><div class="cap" style="margin-top:2px">끄면 새 회독으로 기록해요</div></div><button type="button" class="sw'+(fct?' on':'')+'" data-ct aria-label="이어서 읽기"><i></i></button></div>':''}
-function rfields(d){return '<div class="f"><label>읽기 상태</label>'+chips(OUT,'data-o',d.o,'st')+'</div>'+ctrow(d)+'<div class="two"><div class="f"><label>읽기 시작한 날</label><input class="in" id="f7" type="date" value="'+d.s+'"></div><div class="f"><label id="lbe">'+elab(d.o)+'</label><input class="in" id="f5" type="date" value="'+d.e+'"></div></div><div class="f" id="stw"'+(d.o=='완독'||d.o=='시즌 완독'?'':' style="display:none"')+'><label>별점</label>'+rsel(d.o?d.sc:0)+'</div><div class="f"><label>기록</label><textarea class="in" id="f6">'+esc(d.n)+'</textarea></div>'}
+function rfields(d){return '<div class="f"><label>읽기 상태</label>'+chips(OUT,'data-o',d.o,'st')+'</div>'+ctrow(d)+'<div class="two"><div class="f"><label>읽기 시작한 날</label><input class="in" id="f7" type="date" value="'+d.s+'"></div><div class="f"><label id="lbe">'+elab(d.o)+'</label><input class="in" id="f5" type="date" value="'+d.e+'"></div></div><div class="f" id="stw"'+(d.o=='읽는 중'||d.o=='완독'||d.o=='시즌 완독'?'':' style="display:none"')+'><label>별점</label>'+rsel(d.o?d.sc:0)+'</div><div class="f"><label>기록</label><textarea class="in" id="f6">'+esc(d.n)+'</textarea></div>'}
 function chk(){var er=$('er'),s=$('f7').value,e=$('f5').value;if(!fo){er.textContent='상태를 선택하세요';return 0}if(!s||!e){er.textContent='시작일과 끝난 날을 입력하세요';return 0}if(e<s){er.textContent='끝난 날이 시작일보다 빨라요';return 0}return 1}
 function cm(){var w=L[cur];if(!dd||!$('au'))return;setf(w,'a',$('au').value.trim());setf(w,'pl',$('dpl').value);setf(w,'ss',dd.ss);if(dd.re&&!w.re)setf(w,'rat',Date.now());setf(w,'re',dd.re)}
 function eform(x){ei=x;sub=1;var w=L[cur],r=w.r[x];fo=r[5];sheet('<h1 style="font-size:22px;margin:0 0 14px">'+esc(w.t)+'</h1>'+rfields({s:r[4]||r[1],e:r[1],o:r[5],sc:r[0],n:r[2]||''})+'<div class="cap" id="er" style="color:var(--red);min-height:18px"></div><div class="ln" style="margin-top:20px"><button class="btn" data-a="se">저장</button><button class="btn o" data-a="bk">닫기</button></div>')}
@@ -562,7 +562,7 @@ function fvis(){var r=$('rf');if(r)r.style.display=fre?'none':'block'}
 document.addEventListener('click',function(e){var t=e.target,b;if(S.rp&&!t.closest('[data-rh],[data-rhv]')){S.rp=0;draw()}
 if(t==$('sh')){dismiss();return}
 if(S.pop&&!t.closest('.pop,[data-g]')){S.pop=0;draw()}
-if(b=t.closest('[data-rs]')){var iv=$('f4'),nv=Math.min(5,Math.max(0,Math.round(((+iv.value||0)+.1*b.dataset.rs)*10)/10));iv.value=nv;var rg=$('f4r');if(rg)rg.value=nv;$('f4v').textContent=nv?nv.toFixed(1):'없음';return}
+if(b=t.closest('[data-rs]')){var iv=$('f4'),nv=Math.min(5,Math.max(0,Math.round(((+iv.value||0)+.1*b.dataset.rs)*10)/10));iv.value=nv;delete iv.dataset.auto;var rg=$('f4r');if(rg)rg.value=nv;$('f4v').textContent=nv?nv.toFixed(1):'없음';return}
 if(b=t.closest('[data-g]')){S.pop=!S.pop;draw();return}
 if(b=t.closest('[data-pa]')){var pa=b.dataset.pa;S.pop=0;draw();if(pa=='out')bkOut();else bkIn();return}
 if(b=t.closest('[data-tab]')){if(b.dataset.tab=='o')S.q='';if(b.dataset.tab=='o'&&S.tab=='o'&&S.sub){sback();return}S.tab=b.dataset.tab;S.focus=0;S.top=1;draw();return}
@@ -581,7 +581,7 @@ if(b=t.closest('[data-ev]')){evSheet(+b.dataset.ev);return}
 if(b=t.closest('[data-sec]')){var k=b.dataset.sec;S.open[k]=!S.open[k];S.focus=0;draw();return}
 if(b=t.closest('[data-fs]')){fss=fss==b.dataset.fs?'':b.dataset.fs;[].forEach.call(b.parentNode.children,function(c){c.classList.toggle('on',!!fss&&c==b)});fvis();return}
 if(b=t.closest('[data-tg]')){dd.re=dd.re?0:1;b.classList.toggle('on');return}
-if(b=t.closest('[data-o]')){fo=b.dataset.o;[].forEach.call(b.parentNode.children,function(c){c.classList.toggle('on',c==b)});var lb=$('lbe');if(lb)lb.textContent=elab(fo);var cw=$('ctw');if(cw)cw.style.display=fo=='읽는 중'?'':'none';var sw=$('stw');if(sw){var on=fo=='완독'||fo=='시즌 완독',v=$('f4');sw.style.display=on?'':'none';if(!on){v.value=0;$('f4v').textContent='없음';$('f4r').value=0}else if(!+v.value){v.value=2.5;$('f4v').textContent='2.5';$('f4r').value=2.5}}return}
+if(b=t.closest('[data-o]')){fo=b.dataset.o;[].forEach.call(b.parentNode.children,function(c){c.classList.toggle('on',c==b)});var lb=$('lbe');if(lb)lb.textContent=elab(fo);var cw=$('ctw');if(cw)cw.style.display=fo=='읽는 중'?'':'none';var sw=$('stw');if(sw){var on=fo=='완독'||fo=='시즌 완독',v=$('f4');var rd=fo=='읽는 중';sw.style.display=on||rd?'':'none';if(!on&&(!rd||v.dataset.auto)){v.value=0;delete v.dataset.auto;$('f4v').textContent='없음';$('f4r').value=0}else if(on&&!+v.value){v.value=2.5;v.dataset.auto=1;$('f4v').textContent='2.5';$('f4r').value=2.5}}return}
 if(b=t.closest('[data-er]')){cm();eform(+b.dataset.er);return}
 if(b=t.closest('[data-ss]')){dd.ss=dd.ss==b.dataset.ss?'':b.dataset.ss;[].forEach.call(b.parentNode.children,function(c){c.classList.toggle('on',!!dd.ss&&c==b)});return}
 if(b=t.closest('[data-ct]')){fct=fct?0:1;b.classList.toggle('on');return}
@@ -679,5 +679,5 @@ document.addEventListener('input',function(e){if(e.target.id=='mq'){mq=e.target.
 if(window.visualViewport)visualViewport.addEventListener('resize',function(){$('me').style.height=visualViewport.height+'px'});
 draw();
 </script>
-<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}document.addEventListener('input',function(e){var t=e.target;if(t&&t.id=='f4r'){var v=Math.round(+t.value*10)/10;$('f4').value=v;$('f4v').textContent=v?v.toFixed(1):'없음'}});
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}document.addEventListener('input',function(e){var t=e.target;if(t&&t.id=='f4r'){var v=Math.round(+t.value*10)/10;$('f4').value=v;delete $('f4').dataset.auto;$('f4v').textContent=v?v.toFixed(1):'없음'}});
 </script></body></html>
