@@ -658,6 +658,10 @@ $('me').addEventListener('click',function(e){var b=e.target.closest('[data-m]'),
 if(b){var a=b.dataset.m;if(a=='back'){mkeep();mshut()}else if(a=='edit'){var me=$('me'),md=$('med');if(me.classList.toggle('ed')){md.focus();var r=document.createRange();r.selectNodeContents(md.lastElementChild||md);r.collapse(false);getSelection().removeAllRanges();getSelection().addRange(r)}else md.blur()}else if(a=='pin'){m.p=m.p?0:1;msave();b.style.color=m.p?'var(--y)':''}else dlg('이 메모를 삭제할까요?').then(function(ok){if(!ok)return;MEMO.splice(MEMO.indexOf(m),1);msave();mshut()});return}
 if(f){var k=f.dataset.f;if(k=='i'){mat=mline();$('mfi').click();return}if(!$('med').contains(getSelection().anchorNode))$('med').focus();if(k=='b')document.execCommand('bold');else{var l=mline();if(l)l.className=l.className.split(' ')[0]==k?'':k}mkeep();return}
 var c=e.target.closest('#med .k');if(c&&e.clientX-c.getBoundingClientRect().left<28){c.classList.toggle('x');mkeep()}});
+(function(){var x0=null,y0=0,t0=0,me=$('me');
+me.addEventListener('touchstart',function(e){var t=e.touches[0];x0=e.touches.length==1&&getSelection().isCollapsed?t.clientX:null;y0=t.clientY;t0=Date.now()},{passive:true});
+me.addEventListener('touchend',function(e){if(x0==null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=Math.abs(t.clientY-y0);x0=null;if(dx>70&&dx>dy*2&&Date.now()-t0<500&&getSelection().isCollapsed){$('med').blur();mkeep();mshut()}},{passive:true});
+me.addEventListener('touchcancel',function(){x0=null},{passive:true})})();
 $('med').addEventListener('focus',function(){$('me').classList.add('ed')});
 var mv=document.createElement('div');mv.id='mvw';mv.innerHTML='<p></p><img alt="사진 크게 보기"><div><button data-v="x">닫기</button><button data-v="del">삭제</button></div>';document.body.appendChild(mv);var mim=null;
 $('med').addEventListener('mousedown',function(e){if(e.target.tagName=='IMG')e.preventDefault()});
